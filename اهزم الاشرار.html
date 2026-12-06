@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>مغامرة شتائنا بلا أمراض — اختبار تفاعلي للأبطال</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker palette) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf8;
+      --tertiary: #0096cc;
+      --tertiary-container: #d8f3fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+      --error-ink: #7f1d1d;
+
+      /* Semantic & Game tokens */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-container: #dcfce7;
+      --positive-ink: #14532d;
+      --warning: #d96a00;
+      --star-gold: #f59e0b;
+      --star-gold-deep: #92400e;
+      --star-container: #fef3c7;
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Cairo', 'DM Sans', sans-serif;
+      --font-body: 'Cairo', 'DM Sans', sans-serif;
+      --font-label: 'Cairo', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 24px rgb(124 82 170 / 0.28);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.2);
+      --shadow-gold: 0 4px 16px rgb(245 158 11 / 0.26);
+      --shadow-focus: 0 0 0 3px rgb(194 32 127 / 0.2);
+      --backdrop-glow: linear-gradient(180deg, #e7f7fd 0%, #fef7ff 52%, #f8eef8 100%);
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (tool form adapted for elementary readability) */
+      --display-size: clamp(1.85rem, 1.35rem + 2.2vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Winter story backdrop */
+    .winter-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: var(--backdrop-glow);
+      overflow: hidden;
+    }
+    .winter-hills {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: clamp(120px, 22vh, 220px);
+      opacity: 0.85;
+    }
+    .snowflake {
+      position: absolute;
+      color: var(--tertiary);
+      opacity: 0.24;
+      animation: gentleFloat 6s var(--ease-in-out) infinite alternate;
+    }
+    .snowflake-1 { top: 6%; right: 6%; width: 42px; height: 42px; }
+    .snowflake-2 { top: 18%; left: 7%; width: 34px; height: 34px; animation-delay: 1.2s; color: var(--secondary); opacity: 0.18; }
+    .snowflake-3 { top: 48%; right: 4%; width: 28px; height: 28px; animation-delay: 2.1s; }
+    .snowflake-4 { bottom: 18%; left: 5%; width: 38px; height: 38px; animation-delay: 0.8s; color: var(--primary-container); opacity: 0.35; }
+    .snowflake-5 { top: 72%; right: 9%; width: 32px; height: 32px; animation-delay: 1.7s; }
+
+    @keyframes gentleFloat {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(-10px) rotate(12deg); }
+    }
+
+    /* Layout shell */
+    .page-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 960px;
+      margin: 0 auto;
+      min-height: 100vh;
+      align-content: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    .section-heading em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .label-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    /* Cards (Sticker floating white slabs with tinted shadows) */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+    }
+    .card-grape {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+    }
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+    }
+
+    /* Buttons (Pills everywhere, 44px+ touch targets) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      touch-action: manipulation;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: var(--press-scale); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-quiet {
+      background-color: transparent;
+      color: var(--primary);
+      box-shadow: none;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .btn-positive {
+      background-color: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--shadow-positive);
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-star {
+      background-color: var(--star-container);
+      color: var(--star-gold-deep);
+      box-shadow: var(--shadow-gold);
+      font-variant-numeric: tabular-nums;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+    }
+    .tag-grape {
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Top HUD Bar */
+    .hud-header {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hud-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .hud-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Lollipop Progress Bar */
+    .progress-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      padding: 3px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    /* Villain Roster Strip */
+    .villain-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .villain-pill {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .villain-pill.is-defeated {
+      background-color: var(--positive-container);
+      color: var(--positive-ink);
+    }
+    .villain-pill-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+    .villain-pill-text {
+      display: grid;
+      gap: 2px;
+      line-height: 1.2;
+    }
+    .villain-pill-name {
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .villain-pill-status {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .villain-pill.is-defeated .villain-pill-status {
+      color: var(--positive-ink);
+    }
+
+    /* Intro Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-copy {
+      display: grid;
+      gap: var(--space-md);
+      justify-items: start;
+    }
+    .hero-art {
+      display: grid;
+      place-items: center;
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+    }
+    .hero-characters-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .mini-character-sticker {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      text-align: center;
+    }
+    .mini-character-sticker span {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    /* Form field with visible label above */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      width: 100%;
+      max-width: 420px;
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .pill-input {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-focus);
+    }
+
+    /* Quiz Question Card */
+    .question-layout {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .question-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .question-mascot-box {
+      width: 96px;
+      height: 96px;
+      border-radius: var(--rounded-lg);
+      background-color: var(--surface-container);
+      display: grid;
+      place-items: center;
+      padding: var(--space-xs);
+      box-shadow: var(--shadow-sky);
+    }
+    .question-meta {
+      display: grid;
+      gap: var(--space-xs);
+      justify-items: start;
+    }
+
+    /* Answer Choices */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .choices-grid.is-two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 60px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background-color: var(--surface-container-high);
+      box-shadow: var(--shadow-pink);
+    }
+    .choice-btn:active:not(:disabled) {
+      transform: var(--press-scale);
+    }
+    .choice-letter {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+      font-weight: 900;
+      font-size: var(--body-size);
+      box-shadow: var(--shadow-grape);
+    }
+    .choice-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive-ink);
+      box-shadow: var(--shadow-positive);
+    }
+    .choice-btn.is-correct .choice-letter {
+      background-color: var(--positive);
+      color: var(--on-positive);
+    }
+    .choice-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error-ink);
+    }
+    .choice-btn.is-wrong .choice-letter {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Interactive Match Challenge (Q7) */
+    .match-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .match-column {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .match-col-title {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .match-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 64px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .match-card:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .match-card.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .match-card.is-matched {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive-ink);
+      box-shadow: var(--shadow-positive);
+      cursor: default;
+    }
+    .match-card.is-shake {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      animation: gentleWiggle 320ms var(--ease-in-out);
+    }
+    @keyframes gentleWiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Encouraging Feedback Banner */
+    .feedback-panel {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+    .feedback-panel.is-success {
+      background-color: var(--positive-container);
+      color: var(--positive-ink);
+      box-shadow: var(--shadow-positive);
+    }
+    .feedback-panel.is-retry {
+      background-color: var(--star-container);
+      color: var(--star-gold-deep);
+      box-shadow: var(--shadow-gold);
+    }
+    .feedback-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .feedback-title {
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      margin: 0;
+    }
+    .feedback-stars-burst {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .star-pop {
+      display: inline-block;
+      animation: starBurst var(--dur-long) var(--ease-bounce);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes starBurst {
+      0% { transform: scale(0.3) rotate(-25deg); opacity: 0; }
+      65% { transform: scale(1.25) rotate(8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .question-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Final Celebration Screen */
+    .finale-layout {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .finale-hero {
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+      text-align: center;
+    }
+    .stars-shelf {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--star-container);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-gold);
+    }
+    .shelf-star {
+      width: 32px;
+      height: 32px;
+      color: var(--outline-variant);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .shelf-star.is-earned {
+      color: var(--star-gold);
+      transform: scale(1.1);
+    }
+
+    .finale-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stat-tile {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      text-align: center;
+    }
+    .stat-tile:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .stat-tile:nth-child(3) { box-shadow: var(--shadow-grape); }
+    .stat-value {
+      font-weight: 900;
+      font-size: var(--display-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    /* Healthy Habits Pledge Checklist */
+    .pledge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .pledge-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: right;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .pledge-item:hover { transform: var(--pop-scale); }
+    .pledge-item.is-checked {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive-ink);
+    }
+    .pledge-check {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+      font-weight: 900;
+    }
+    .pledge-item.is-checked .pledge-check {
+      background-color: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .share-status {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--positive-ink);
+      background-color: var(--positive-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+
+    /* Footer */
+    .quiz-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-grape);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .is-hidden { display: none !important; }
+
+    /* Container queries for component-level adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 560px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .question-header { grid-template-columns: 1fr; justify-items: start; }
+      .choices-grid.is-two-col { grid-template-columns: 1fr; }
+      .match-board { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-panel { padding: var(--space-lg) var(--space-md); }
+      .card, .card-sky, .card-grape { padding: var(--space-md); }
+      .villain-strip { grid-template-columns: 1fr; }
+      .hud-top-row { justify-content: space-between; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cozy Winter Backdrop -->
+  <div class="winter-backdrop" aria-hidden="true">
+    <svg class="snowflake snowflake-1" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4V44M4 24H44M10 10L38 38M38 10L10 38" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="24" cy="24" r="5" fill="currentColor"/>
+    </svg>
+    <svg class="snowflake snowflake-2" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4V44M4 24H44M10 10L38 38M38 10L10 38" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="snowflake snowflake-3" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4V44M4 24H44M10 10L38 38M38 10L10 38" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="snowflake snowflake-4" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4V44M4 24H44M10 10L38 38M38 10L10 38" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="snowflake snowflake-5" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4V44M4 24H44M10 10L38 38M38 10L10 38" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="winter-hills" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path d="M0 160 C 260 80, 520 210, 820 140 C 1080 80, 1280 170, 1440 120 L 1440 240 L 0 240 Z" fill="var(--tertiary-container)"/>
+      <path d="M0 190 C 320 130, 620 220, 980 170 C 1220 135, 1340 190, 1440 165 L 1440 240 L 0 240 Z" fill="var(--surface-container)"/>
+    </svg>
+  </div>
+
+  <main class="page-grid">
+    <!-- Top HUD Header -->
+    <header class="card-sky hud-header" aria-label="شريط التقدم والتحكم">
+      <div class="hud-top-row">
+        <div class="hud-stats">
+          <span class="badge">بطولة شتائنا بلا أمراض</span>
+          <span class="badge badge-star" id="hud-stars-badge" aria-live="polite">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--star-gold)" aria-hidden="true">
+              <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/>
+            </svg>
+            <span id="hud-stars-count">0</span> / 10 نجوم
+          </span>
+        </div>
+
+        <div class="hud-actions">
+          <button type="button" class="btn btn-soft" id="sound-toggle-btn" onclick="toggleSound()" aria-pressed="true">
+            <span id="sound-icon-slot" aria-hidden="true">🔊</span>
+            <span id="sound-label">الأصوات: مفعّلة</span>
+          </button>
+          <button type="button" class="btn btn-quiet is-hidden" id="reset-quiz-btn" onclick="handleResetClick(this)">
+            إعادة اللعب ↺
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-wrap" id="hud-progress-wrap">
+        <div class="progress-labels">
+          <span id="hud-step-label">جاهز للانطلاق!</span>
+          <span id="hud-percent-label">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hud-progress-bar">
+          <div class="progress-fill" id="hud-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Villains Defeat Tracker -->
+      <div class="villain-strip" aria-label="حالة عصابة أمراض الشتاء">
+        <div class="villain-pill" id="roster-firox">
+          <span class="villain-pill-icon" id="roster-icon-firox" aria-hidden="true"></span>
+          <div class="villain-pill-text">
+            <span class="villain-pill-name">فيروكس</span>
+            <span class="villain-pill-status" id="roster-status-firox">يتسلل في الهواء</span>
+          </div>
+        </div>
+        <div class="villain-pill" id="roster-zeron">
+          <span class="villain-pill-icon" id="roster-icon-zeron" aria-hidden="true"></span>
+          <div class="villain-pill-text">
+            <span class="villain-pill-name">زيرون</span>
+            <span class="villain-pill-status" id="roster-status-zeron">يختبئ في الطعام</span>
+          </div>
+        </div>
+        <div class="villain-pill" id="roster-zikar">
+          <span class="villain-pill-icon" id="roster-icon-zikar" aria-hidden="true"></span>
+          <div class="villain-pill-text">
+            <span class="villain-pill-name">زيكار</span>
+            <span class="villain-pill-status" id="roster-status-zikar">بين الألعاب والأيدي</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Screen 1: Welcome / Intro -->
+    <section class="hero-panel card-wrapper" id="screen-intro" aria-labelledby="intro-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="tag-grape">اختبار أبطال المرحلة الابتدائية</span>
+          <h1 class="display" id="intro-title">مغامرة شتائنا <em>بلا أمراض</em></h1>
+          <p class="subhead">
+            حلّ فصل الشتاء وتسللت عصابة أمراض الشتاء (فيروكس، زيرون، زيكار)!
+            أجب عن الأسئلة الثمانية، اجمع النجوم الذهبية العشر، واسمع أصوات التشجيع لنهزم العصابة معاً بعاداتنا الصحية السليمة.
+          </p>
+
+          <div class="field-group">
+            <label class="field-label" for="student-name-input">اسم البطل أو البطلة (اختياري لشهادة التكريم):</label>
+            <input type="text" id="student-name-input" class="pill-input" maxlength="32" placeholder="مثال: سارة أو أحمد" oninput="updateStudentName(this.value)">
+          </div>
+
+          <div class="hud-actions">
+            <button type="button" class="btn btn-primary" id="start-quiz-btn" onclick="startQuiz()">
+              ابدأ المغامرة واجمع النجوم ★
+            </button>
+            <button type="button" class="btn btn-soft" onclick="playTestCheer()">
+              جرّب صوت التشجيع 🎵
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="hero-characters-row" aria-label="أشرار عصابة أمراض الشتاء الثلاثة">
+            <div class="mini-character-sticker">
+              <div id="intro-svg-firox" aria-hidden="true"></div>
+              <span>فيروكس</span>
+            </div>
+            <div class="mini-character-sticker">
+              <div id="intro-svg-zeron" aria-hidden="true"></div>
+              <span>زيرون</span>
+            </div>
+            <div class="mini-character-sticker">
+              <div id="intro-svg-zikar" aria-hidden="true"></div>
+              <span>زيكار</span>
+            </div>
+          </div>
+          <p class="label-text" style="margin-top: var(--space-md); text-align: center;">
+            عصابة أمراض الشتاء تنتظر من يوقفها بالنظافة والوقاية!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2: Active Quiz -->
+    <section class="card card-wrapper is-hidden" id="screen-quiz" aria-labelledby="question-title">
+      <div class="question-layout">
+        <div class="question-header">
+          <div class="question-meta">
+            <span class="tag-grape" id="question-badge">السؤال 1 من 8</span>
+            <h2 class="section-heading" id="question-title">عنوان السؤال</h2>
+          </div>
+          <div class="question-mascot-box" id="question-mascot" aria-hidden="true"></div>
+        </div>
+
+        <!-- Multiple-Choice / True-False Container -->
+        <div class="choices-grid" id="choices-container"></div>
+
+        <!-- Tap-to-Match Challenge Container (Question 7) -->
+        <div class="is-hidden" id="match-container">
+          <p class="subhead" style="margin-bottom: var(--space-md);">
+            اضغط على الجرثوم من العمود الأول، ثم اضغط على العادة الصحية التي تهزمه في العمود الثاني!
+          </p>
+          <div class="match-board">
+            <div class="match-column" id="match-villains-col">
+              <div class="match-col-title">١. عصابة أمراض الشتاء</div>
+            </div>
+            <div class="match-column" id="match-habits-col">
+              <div class="match-col-title">٢. سلاح الوقاية</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Feedback Banner -->
+        <div class="feedback-panel is-hidden" id="feedback-box" role="status" aria-live="polite">
+          <div class="feedback-top">
+            <h3 class="feedback-title" id="feedback-title"></h3>
+            <div class="feedback-stars-burst" id="feedback-stars"></div>
+          </div>
+          <p id="feedback-text" style="margin: 0; font-weight: 600;"></p>
+        </div>
+
+        <div class="question-footer">
+          <button type="button" class="btn btn-soft" id="prev-question-btn" onclick="goPrevQuestion()">
+            ← السؤال السابق
+          </button>
+          <button type="button" class="btn btn-primary is-hidden" id="next-question-btn" onclick="goNextQuestion()">
+            السؤال التالي →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Celebration Finale -->
+    <section class="hero-panel card-wrapper is-hidden" id="screen-finale" aria-labelledby="finale-title">
+      <div class="finale-layout">
+        <div class="finale-hero">
+          <div id="finale-shield-svg" aria-hidden="true"></div>
+          <span class="badge" id="finale-rank-badge">وسام البطل الخارق</span>
+          <h2 class="display" id="finale-title">أحسنت يا <em id="finale-student-name">بطل الشتاء</em>!</h2>
+          <p class="subhead" id="finale-message" style="max-width: 58ch;"></p>
+
+          <div class="stars-shelf" id="finale-stars-shelf" aria-label="النجوم المكتسبة"></div>
+        </div>
+
+        <div class="finale-stats-grid">
+          <div class="stat-tile">
+            <span class="label-text">مجموع النجوم الذهبية</span>
+            <span class="stat-value" id="stat-total-stars">10 / 10</span>
+          </div>
+          <div class="stat-tile">
+            <span class="label-text">إجابات من المرة الأولى</span>
+            <span class="stat-value" id="stat-first-try">8 / 8</span>
+          </div>
+          <div class="stat-tile">
+            <span class="label-text">أشرار العصابة المهزومون</span>
+            <span class="stat-value" id="stat-villains-defeated">3 / 3</span>
+          </div>
+        </div>
+
+        <div class="card-grape" style="background-color: var(--surface-container);">
+          <h3 class="section-heading" style="margin-bottom: var(--space-sm);">عهد أبطال الشتاء الآمن</h3>
+          <p class="label-text" style="margin-top: 0; margin-bottom: var(--space-md);">
+            اضغط على كل عادة صحية تلتزم بها لحماية نفسك وأسرتك هذا الشتاء:
+          </p>
+          <div class="pledge-grid" id="pledge-list"></div>
+        </div>
+
+        <div class="hud-actions" style="justify-content: center;">
+          <button type="button" class="btn btn-primary" onclick="playVictoryFanfare()">
+            تشغيل لحن الفوز 🎵
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="shareResult()">
+            مشاركة نتيجتي 📤
+          </button>
+          <button type="button" class="btn btn-positive" onclick="downloadCertificate()">
+            حفظ شهادة البطل 📄
+          </button>
+          <button type="button" class="btn btn-soft" onclick="restartImmediately()">
+            العب مرة أخرى ↺
+          </button>
+        </div>
+
+        <div style="text-align: center;">
+          <span class="share-status is-hidden" id="share-feedback" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="quiz-footer">
+      <span>مستوحى من قصة «شتائنا بلا أمراض» — بوعينا وعاداتنا الصحية نحمي أنفسنا وأسرنا.</span>
+      <button type="button" class="btn btn-quiet" style="min-height: 44px; padding: var(--space-xs) var(--space-md);" onclick="shareQuizLink()">
+        نسخ رسالة دعوة للأصدقاء
+      </button>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       Custom Cartoon Sticker SVGs (All colors via CSS custom properties)
+       ========================================================================= */
+    function getMascotSvg(type, sizePx) {
+      var w = sizePx || 76;
+      if (type === `firox`) {
+        return `<svg width="${w}" height="${w}" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <circle cx="48" cy="50" r="30" fill="var(--secondary)" stroke="var(--surface-container-low)" stroke-width="5"/>
+          <circle cx="24" cy="30" r="7" fill="var(--tertiary)"/>
+          <circle cx="74" cy="28" r="6" fill="var(--tertiary)"/>
+          <circle cx="18" cy="58" r="5" fill="var(--secondary-container)"/>
+          <circle cx="38" cy="46" r="6" fill="var(--surface-container-low)"/>
+          <circle cx="58" cy="46" r="6" fill="var(--surface-container-low)"/>
+          <circle cx="39" cy="46" r="2.8" fill="var(--on-surface)"/>
+          <circle cx="57" cy="46" r="2.8" fill="var(--on-surface)"/>
+          <path d="M37 60 Q48 53 59 60" stroke="var(--surface-container-low)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M32 37 L43 41 M64 37 L53 41" stroke="var(--surface-container-low)" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (type === `zeron`) {
+        return `<svg width="${w}" height="${w}" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <rect x="20" y="24" width="56" height="52" rx="24" fill="var(--data-4)" stroke="var(--surface-container-low)" stroke-width="5"/>
+          <circle cx="32" cy="22" r="7" fill="var(--data-4)"/>
+          <circle cx="64" cy="22" r="7" fill="var(--data-4)"/>
+          <circle cx="38" cy="48" r="6" fill="var(--surface-container-low)"/>
+          <circle cx="58" cy="48" r="6" fill="var(--surface-container-low)"/>
+          <circle cx="39" cy="48" r="2.8" fill="var(--on-surface)"/>
+          <circle cx="57" cy="48" r="2.8" fill="var(--on-surface)"/>
+          <path d="M36 62 L44 58 L52 62 L60 58" stroke="var(--surface-container-low)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (type === `zikar`) {
+        return `<svg width="${w}" height="${w}" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <path d="M48 16 C64 16 76 28 76 46 C76 66 64 78 48 78 C32 78 20 66 20 46 C20 28 32 16 48 16 Z" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="5"/>
+          <circle cx="22" cy="36" r="5" fill="var(--primary-container)"/>
+          <circle cx="74" cy="36" r="5" fill="var(--primary-container)"/>
+          <circle cx="38" cy="45" r="6" fill="var(--surface-container-low)"/>
+          <circle cx="58" cy="45" r="6" fill="var(--surface-container-low)"/>
+          <circle cx="38" cy="46" r="2.8" fill="var(--on-surface)"/>
+          <circle cx="58" cy="46" r="2.8" fill="var(--on-surface)"/>
+          <ellipse cx="48" cy="61" rx="9" ry="5" fill="var(--surface-container-low)"/>
+        </svg>`;
+      }
+      if (type === `shield`) {
+        return `<svg width="${w}" height="${w}" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <path d="M48 12 L78 24 V48 C78 67 64 80 48 86 C32 80 18 67 18 48 V24 L48 12 Z" fill="var(--tertiary)" stroke="var(--surface-container-low)" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M34 49 L44 59 L64 38" stroke="var(--surface-container-low)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="74" cy="20" r="7" fill="var(--star-gold)"/>
+        </svg>`;
+      }
+      return `<svg width="${w}" height="${w}" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+        <circle cx="48" cy="48" r="34" fill="var(--positive)" stroke="var(--surface-container-low)" stroke-width="5"/>
+        <path d="M33 49 L44 60 L64 37" stroke="var(--surface-container-low)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+    }
+
+    function getStarSvg(sizePx, filled) {
+      var s = sizePx || 24;
+      var fillColor = filled ? `var(--star-gold)` : `var(--outline-variant)`;
+      return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fillColor}" aria-hidden="true">
+        <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/>
+      </svg>`;
+    }
+
+    /* =========================================================================
+       Quiz Data (100% grounded in "شتائنا بلا امراض.mp4")
+       ========================================================================= */
+    const CHEER_PHRASES = [
+      `أحسنت يا بطل! إجابة رائعة وموفقة 🌟`,
+      `ممتاز! أنت حامي الشتاء الذكي ✨`,
+      `رائع جداً! لقد هزمت الجرثوم بذكائك 💪`,
+      `عظيم يا نجم! عاداتك الصحية تحميك دائماً 🛡️`,
+      `يا سلام! وعي صحي باهر واختيار موفق 🎉`,
+      `تألق رائع! استمر في جمع النجوم الذهبية ⭐`
+    ];
+
+    const QUESTIONS = [
+      {
+        id: `q1`,
+        type: `choice`,
+        mascot: `firox`,
+        villainKey: `firox`,
+        badge: `مواجهة فيروكس`,
+        title: `كيف يتسلل الجرثوم «فيروكس» لينتقل من شخص إلى آخر في الشتاء؟`,
+        choices: [
+          { text: `مع رذاذ التنفس عند السعال والعطاس`, isCorrect: true },
+          { text: `عند قراءة الكتب والقصص المفيدة`, isCorrect: false },
+          { text: `عند شرب الماء النظيف والدافئ`, isCorrect: false }
+        ],
+        explanation: `قال فيروكس في القصة: «أنا فيروكس أسافر مع رذاذ التنفس وأبحث عن فرصة لأنتقل من شخص إلى آخر»!`,
+        hint: `تذكر كلام فيروكس: كيف يسافر في الهواء؟ فكر في الرذاذ عند السعال والعطاس!`
+      },
+      {
+        id: `q2`,
+        type: `tf`,
+        mascot: `firox`,
+        villainKey: `firox`,
+        badge: `تحدي التهوية`,
+        title: `صح أم خطأ: فتح النوافذ والالتزام بالتهوية السليمة يفشلان خطة «فيروكس».`,
+        choices: [
+          { text: `صح ✓`, isCorrect: true },
+          { text: `خطأ ✗`, isCorrect: false }
+        ],
+        explanation: `صحيح! عندما فتح الأطفال النوافذ والتزموا بالتهوية السليمة، صاح فيروكس: «فتحوا النوافذ! لقد فشلت خطتي!».`,
+        hint: `ماذا صاح فيروكس عندما فُتحت النوافذ في الغرفة؟`
+      },
+      {
+        id: `q3`,
+        type: `choice`,
+        mascot: `shield`,
+        villainKey: `firox`,
+        badge: `سلاح الوقاية`,
+        title: `عندما تشعر بالرغبة في السعال أو العطاس، ما التصرف الصحي الصحيح؟`,
+        choices: [
+          { text: `تغطية الفم والأنف عند السعال والعطاس`, isCorrect: true },
+          { text: `العطاس أمام الأصدقاء دون تغطية الفم`, isCorrect: false },
+          { text: `إغلاق كل النوافذ ومنع دخول الهواء`, isCorrect: false }
+        ],
+        explanation: `ممتاز! غطّى الأطفال أفواههم عند السعال والعطاس فلم يستطع فيروكس الانتشار!`,
+        hint: `فكر في العادة التي أوقفت رذاذ التنفس فوراً!`
+      },
+      {
+        id: `q4`,
+        type: `choice`,
+        mascot: `zeron`,
+        villainKey: `zeron`,
+        badge: `مواجهة زيرون`,
+        title: `أين يختبئ الجرثوم «زيرون» وينتظر من ينسى تنظيفه؟`,
+        choices: [
+          { text: `بين الطعام الملوث غير المغسول جيداً`, isCorrect: true },
+          { text: `فوق رفّ الكتب المرتب`, isCorrect: false },
+          { text: `داخل معطف الشتاء النظيف`, isCorrect: false }
+        ],
+        explanation: `قال زيرون: «أنا زيرون أختبئ بين الطعام الملوث وأنتظر من ينسى غسل طعامه جيداً»!`,
+        hint: `بماذا يرتبط زيرون في القصة؟ بشيء نأكله ويجب غسله جيداً!`
+      },
+      {
+        id: `q5`,
+        type: `choice`,
+        mascot: `zeron`,
+        villainKey: `zeron`,
+        badge: `هزيمة زيرون`,
+        title: `ما العادة الصحية التي جعلت «زيرون» يصرخ: «لا، أين سأختبئ الآن؟ لقد فشلت!»؟`,
+        choices: [
+          { text: `غسل الخضروات والفواكه جيداً بالماء`, isCorrect: true },
+          { text: `أكل الفواكه مباشرة دون غسلها`, isCorrect: false },
+          { text: `ترك الطعام مكشوفاً على الطاولة`, isCorrect: false }
+        ],
+        explanation: `نعم! غسل الخضروات والفواكه جيداً طرد زيرون تماماً ولم يترك له أي مكان يختبئ فيه.`,
+        hint: `ماذا غسل الأطفال جيداً قبل الأكل فانهزم زيرون؟`
+      },
+      {
+        id: `q6`,
+        type: `choice`,
+        mascot: `zikar`,
+        villainKey: `zikar`,
+        badge: `مواجهة زيكار`,
+        title: `يتنقل «زيكار» بين الأيدي والأسطح والألعاب غير النظيفة... كيف نجعله يتلاشى ويختفي؟`,
+        choices: [
+          { text: `غسل اليدين بالماء والصابون وتنظيف الألعاب والأسطح`, isCorrect: true },
+          { text: `اللعب بالألعاب المتسخة دون غسل اليدين`, isCorrect: false },
+          { text: `عدم استخدام الصابون عند غسل اليدين`, isCorrect: false }
+        ],
+        explanation: `رائع! غسل اليدين بالماء والصابون والحفاظ على نظافة الألعاب والأسطح قضى على زيكار وجعله يتلاشى!`,
+        hint: `تذكر شيئين مهمين: الماء و... ونظافة ماذا؟`
+      },
+      {
+        id: `q7`,
+        type: `match`,
+        mascot: `shield`,
+        badge: `التحدي الكبير (+3 نجوم)`,
+        title: `صِلْ كل جرثوم من عصابة أمراض الشتاء بالعادة الصحية التي تهزمه!`,
+        pairs: [
+          { id: `p_firox`, villainName: `فيروكس`, villainIcon: `firox`, habitText: `تغطية الفم عند العطاس والتهوية السليمة` },
+          { id: `p_zeron`, villainName: `زيرون`, villainIcon: `zeron`, habitText: `غسل الخضروات والفواكه جيداً قبل أكلها` },
+          { id: `p_zikar`, villainName: `زيكار`, villainIcon: `zikar`, habitText: `غسل اليدين بالماء والصابون وتنظيف الألعاب` }
+        ],
+        explanation: `عمل بطولي! هكذا هُزمت العصابة كلها: فيروكس بالتهوية وتغطية الفم، وزيرون بغسل الطعام، وزيكار بالماء والصابون ونظافة الألعاب!`,
+        hint: `حاول الربط بين مكان اختباء كل جرثوم (الهواء، الطعام، الأيدي والألعاب) وعادة تنظيفه!`
+      },
+      {
+        id: `q8`,
+        type: `choice`,
+        mascot: `hero`,
+        badge: `رسالة الشتاء الآمن`,
+        title: `ما النتيجة الرائعة عندما نلتزم بوعينا وعاداتنا الصحية السليمة في الشتاء؟`,
+        choices: [
+          { text: `نحمي أنفسنا وأسرنا وننعم بشتاء آمن مليء بالدفء والعافية`, isCorrect: true },
+          { text: `تنتصر عصابة أمراض الشتاء وتنشر العدوى`, isCorrect: false },
+          { text: `يختفي فصل الشتاء تماماً من السنة`, isCorrect: false }
+        ],
+        explanation: `أبدعت! بوعينا وعاداتنا الصحية نحمي أنفسنا وأسرنا، وننعم بشتاء آمن مليء بالدفء والعافية.`,
+        hint: `تذكر الجملة الختامية الجميلة في نهاية المقطع عن أنفسنا وأسرنا!`
+      }
+    ];
+
+    const PLEDGES = [
+      { id: `pl1`, text: `أغطي فمي عند السعال والعطاس` },
+      { id: `pl2`, text: `أغسل يديّ بالماء والصابون بانتظام` },
+      { id: `pl3`, text: `أغسل الخضروات والفواكه جيداً قبل أكلها` },
+      { id: `pl4`, text: `أحافظ على نظافة ألعابي والأسطح` },
+      { id: `pl5`, text: `ألتزم بالتهوية السليمة وفتح النوافذ` }
+    ];
+
+    /* =========================================================================
+       Web Audio Synthesizer (Cheerful chimes, pop clicks, gentle retry, fanfare)
+       ========================================================================= */
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!state.soundEnabled) return null;
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioCtor();
+      }
+      if (audioCtx.state === `suspended`) {
+        audioCtx.resume().catch(function() {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, startTime, duration, type, volume) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || `sine`;
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.exponentialRampToValueAtTime(volume || 0.16, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function playPopClick() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      playTone(620, now, 0.06, `sine`, 0.09);
+    }
+
+    function playStarCheer() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach(function(freq, idx) {
+        playTone(freq, now + idx * 0.08, 0.24, `triangle`, 0.16);
+      });
+    }
+
+    function playGentleRetry() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      playTone(349.23, now, 0.14, `sine`, 0.11);
+      playTone(293.66, now + 0.13, 0.18, `sine`, 0.10);
+    }
+
+    function playVictoryFanfare() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const melody = [
+        { f: 523.25, t: 0, d: 0.16 },
+        { f: 659.25, t: 0.14, d: 0.16 },
+        { f: 783.99, t: 0.28, d: 0.16 },
+        { f: 1046.5, t: 0.42, d: 0.24 },
+        { f: 783.99, t: 0.64, d: 0.14 },
+        { f: 1046.5, t: 0.78, d: 0.45 }
+      ];
+      melody.forEach(function(n) {
+        playTone(n.f, now + n.t, n.d, `triangle`, 0.17);
+      });
+    }
+
+    /* =========================================================================
+       Application State & Persistence
+       ========================================================================= */
+    function createInitialState() {
+      return {
+        started: false,
+        finished: false,
+        studentName: ``,
+        soundEnabled: true,
+        currentIndex: 0,
+        stars: 0,
+        firstTryCount: 0,
+        solvedIds: [],
+        hadWrongIds: [],
+        matchedPairIds: [],
+        pledgeIds: []
+      };
+    }
+
+    let state = createInitialState();
+    let selectedVillainId = null;
+    let shuffledHabitsOrder = [];
+    let resetArmedTimeout = null;
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(state);
+        } catch (err) {
+          /* Ignore transient host save error */
+        }
+      }
+    }
+
+    function shuffleArray(list) {
+      const copy = list.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    /* =========================================================================
+       UI Rendering Helpers
+       ========================================================================= */
+    function renderHud() {
+      const starsEl = document.getElementById(`hud-stars-count`);
+      if (starsEl) starsEl.textContent = String(state.stars);
+
+      const soundBtn = document.getElementById(`sound-toggle-btn`);
+      const soundIcon = document.getElementById(`sound-icon-slot`);
+      const soundLabel = document.getElementById(`sound-label`);
+      if (soundBtn) soundBtn.setAttribute(`aria-pressed`, state.soundEnabled ? `true` : `false`);
+      if (soundIcon) soundIcon.textContent = state.soundEnabled ? `🔊` : `🔇`;
+      if (soundLabel) soundLabel.textContent = state.soundEnabled ? `الأصوات: مفعّلة` : `الأصوات: صامت`;
+
+      const resetBtn = document.getElementById(`reset-quiz-btn`);
+      if (resetBtn) {
+        if (state.started || state.finished) {
+          resetBtn.classList.remove(`is-hidden`);
+        } else {
+          resetBtn.classList.add(`is-hidden`);
+        }
+      }
+
+      const stepLabel = document.getElementById(`hud-step-label`);
+      const percentLabel = document.getElementById(`hud-percent-label`);
+      const progressBar = document.getElementById(`hud-progress-bar`);
+      const progressFill = document.getElementById(`hud-progress-fill`);
+
+      const solvedCount = state.solvedIds.length;
+      const pct = Math.round((solvedCount / QUESTIONS.length) * 100);
+      if (percentLabel) percentLabel.textContent = `${pct}%`;
+      if (progressBar) progressBar.setAttribute(`aria-valuenow`, String(pct));
+      if (progressFill) progressFill.style.width = `${pct}%`;
+
+      if (stepLabel) {
+        if (!state.started) {
+          stepLabel.textContent = `جاهز للانطلاق!`;
+        } else if (state.finished) {
+          stepLabel.textContent = `اكتملت المغامرة بنجاح!`;
+        } else {
+          stepLabel.textContent = `السؤال ${state.currentIndex + 1} من ${QUESTIONS.length}`;
+        }
+      }
+
+      renderVillainRoster();
+    }
+
+    function isVillainDefeated(villainKey) {
+      if (villainKey === `firox`) {
+        return state.solvedIds.indexOf(`q1`) !== -1 && state.solvedIds.indexOf(`q2`) !== -1 && state.solvedIds.indexOf(`q3`) !== -1;
+      }
+      if (villainKey === `zeron`) {
+        return state.solvedIds.indexOf(`q4`) !== -1 && state.solvedIds.indexOf(`q5`) !== -1;
+      }
+      if (villainKey === `zikar`) {
+        return state.solvedIds.indexOf(`q6`) !== -1;
+      }
+      return false;
+    }
+
+    function renderVillainRoster() {
+      const villains = [
+        { key: `firox`, defaultStatus: `يتسلل في الهواء` },
+        { key: `zeron`, defaultStatus: `يختبئ في الطعام` },
+        { key: `zikar`, defaultStatus: `بين الألعاب والأيدي` }
+      ];
+      villains.forEach(function(v) {
+        const pill = document.getElementById(`roster-${v.key}`);
+        const statusEl = document.getElementById(`roster-status-${v.key}`);
+        const iconEl = document.getElementById(`roster-icon-${v.key}`);
+        const defeated = isVillainDefeated(v.key);
+        if (iconEl) {
+          iconEl.innerHTML = defeated ? getMascotSvg(`hero`, 34) : getMascotSvg(v.key, 34);
+        }
+        if (pill) {
+          if (defeated) pill.classList.add(`is-defeated`);
+          else pill.classList.remove(`is-defeated`);
+        }
+        if (statusEl) {
+          statusEl.textContent = defeated ? `تمت هزيمته ✓` : v.defaultStatus;
+        }
+      });
+    }
+
+    function showActiveScreen() {
+      const intro = document.getElementById(`screen-intro`);
+      const quiz = document.getElementById(`screen-quiz`);
+      const finale = document.getElementById(`screen-finale`);
+      if (!intro || !quiz || !finale) return;
+
+      intro.classList.add(`is-hidden`);
+      quiz.classList.add(`is-hidden`);
+      finale.classList.add(`is-hidden`);
+
+      if (state.finished) {
+        finale.classList.remove(`is-hidden`);
+        renderFinale();
+      } else if (state.started) {
+        quiz.classList.remove(`is-hidden`);
+        renderQuestion();
+      } else {
+        intro.classList.remove(`is-hidden`);
+      }
+      renderHud();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      if (!q) return;
+
+      const badge = document.getElementById(`question-badge`);
+      const title = document.getElementById(`question-title`);
+      const mascot = document.getElementById(`question-mascot`);
+      const choicesContainer = document.getElementById(`choices-container`);
+      const matchContainer = document.getElementById(`match-container`);
+      const feedbackBox = document.getElementById(`feedback-box`);
+      const prevBtn = document.getElementById(`prev-question-btn`);
+      const nextBtn = document.getElementById(`next-question-btn`);
+
+      if (badge) badge.textContent = `السؤال ${state.currentIndex + 1} من ${QUESTIONS.length} • ${q.badge}`;
+      if (title) title.textContent = q.title;
+      if (mascot) mascot.innerHTML = getMascotSvg(q.mascot, 76);
+
+      if (prevBtn) prevBtn.disabled = state.currentIndex === 0;
+
+      const isSolved = state.solvedIds.indexOf(q.id) !== -1;
+
+      if (feedbackBox) {
+        feedbackBox.classList.add(`is-hidden`);
+        feedbackBox.classList.remove(`is-success`, `is-retry`);
+      }
+
+      if (q.type === `match`) {
+        if (choicesContainer) choicesContainer.classList.add(`is-hidden`);
+        if (matchContainer) matchContainer.classList.remove(`is-hidden`);
+        renderMatchChallenge(q, isSolved);
+      } else {
+        if (matchContainer) matchContainer.classList.add(`is-hidden`);
+        if (choicesContainer) {
+          choicesContainer.classList.remove(`is-hidden`);
+          if (q.type === `tf`) choicesContainer.classList.add(`is-two-col`);
+          else choicesContainer.classList.remove(`is-two-col`);
+          renderChoices(q, isSolved);
+        }
+      }
+
+      if (isSolved) {
+        showSolvedFeedback(q, false);
+        if (nextBtn) {
+          nextBtn.classList.remove(`is-hidden`);
+          nextBtn.textContent = state.currentIndex === QUESTIONS.length - 1 ? `عرض النتيجة والنجوم 🏆` : `السؤال التالي →`;
+        }
+      } else {
+        if (nextBtn) nextBtn.classList.add(`is-hidden`);
+      }
+    }
+
+    function renderChoices(q, isSolved) {
+      const container = document.getElementById(`choices-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+      const letters = [`أ`, `ب`, `ج`];
+
+      q.choices.forEach(function(choice, idx) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `choice-btn`;
+        if (isSolved) {
+          btn.disabled = true;
+          if (choice.isCorrect) btn.classList.add(`is-correct`);
+        }
+        btn.innerHTML = `<span class="choice-letter">${letters[idx] || idx + 1}</span><span>${choice.text}</span>`;
+        btn.onclick = function() {
+          handleChoiceClick(q, idx, btn);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderMatchChallenge(q, isSolved) {
+      const villainsCol = document.getElementById(`match-villains-col`);
+      const habitsCol = document.getElementById(`match-habits-col`);
+      if (!villainsCol || !habitsCol) return;
+
+      villainsCol.innerHTML = `<div class="match-col-title">١. عصابة أمراض الشتاء</div>`;
+      habitsCol.innerHTML = `<div class="match-col-title">٢. سلاح الوقاية</div>`;
+
+      if (shuffledHabitsOrder.length !== q.pairs.length) {
+        shuffledHabitsOrder = shuffleArray([1, 2, 0]);
+      }
+
+      q.pairs.forEach(function(pair) {
+        const matched = isSolved || state.matchedPairIds.indexOf(pair.id) !== -1;
+        const vBtn = document.createElement(`button`);
+        vBtn.type = `button`;
+        vBtn.className = `match-card`;
+        if (matched) {
+          vBtn.classList.add(`is-matched`);
+          vBtn.disabled = true;
+        } else if (selectedVillainId === pair.id) {
+          vBtn.classList.add(`is-selected`);
+        }
+        vBtn.innerHTML = `${getMascotSvg(pair.villainIcon, 42)}<span>${pair.villainName}</span>`;
+        vBtn.onclick = function() {
+          selectVillainForMatch(pair.id);
+        };
+        villainsCol.appendChild(vBtn);
+      });
+
+      shuffledHabitsOrder.forEach(function(pairIdx) {
+        const pair = q.pairs[pairIdx];
+        if (!pair) return;
+        const matched = isSolved || state.matchedPairIds.indexOf(pair.id) !== -1;
+        const hBtn = document.createElement(`button`);
+        hBtn.type = `button`;
+        hBtn.className = `match-card`;
+        if (matched) {
+          hBtn.classList.add(`is-matched`);
+          hBtn.disabled = true;
+        }
+        hBtn.innerHTML = `<span>${matched ? `✓ ` : ``}${pair.habitText}</span>`;
+        hBtn.onclick = function() {
+          selectHabitForMatch(q, pair.id, hBtn);
+        };
+        habitsCol.appendChild(hBtn);
+      });
+    }
+
+    function showSolvedFeedback(q, animateCheer) {
+      const feedbackBox = document.getElementById(`feedback-box`);
+      const feedbackTitle = document.getElementById(`feedback-title`);
+      const feedbackText = document.getElementById(`feedback-text`);
+      const feedbackStars = document.getElementById(`feedback-stars`);
+      if (!feedbackBox || !feedbackTitle || !feedbackText || !feedbackStars) return;
+
+      const phrase = CHEER_PHRASES[(state.currentIndex + state.stars) % CHEER_PHRASES.length];
+      const earnedStars = q.type === `match` ? 3 : 1;
+
+      feedbackBox.classList.remove(`is-hidden`, `is-retry`);
+      feedbackBox.classList.add(`is-success`);
+      feedbackTitle.textContent = phrase;
+      feedbackText.textContent = q.explanation;
+
+      let starsHtml = ``;
+      for (let i = 0; i < earnedStars; i++) {
+        starsHtml += `<span class="${animateCheer ? `star-pop` : ``}">${getStarSvg(26, true)}</span>`;
+      }
+      feedbackStars.innerHTML = starsHtml;
+    }
+
+    function showRetryFeedback(hintText) {
+      const feedbackBox = document.getElementById(`feedback-box`);
+      const feedbackTitle = document.getElementById(`feedback-title`);
+      const feedbackText = document.getElementById(`feedback-text`);
+      const feedbackStars = document.getElementById(`feedback-stars`);
+      if (!feedbackBox || !feedbackTitle || !feedbackText || !feedbackStars) return;
+
+      feedbackBox.classList.remove(`is-hidden`, `is-success`);
+      feedbackBox.classList.add(`is-retry`);
+      feedbackTitle.textContent = `محاولة قريبة! جرّب مرة أخرى يا بطل 💡`;
+      feedbackText.textContent = hintText;
+      feedbackStars.innerHTML = ``;
+    }
+
+    function renderFinale() {
+      const shieldEl = document.getElementById(`finale-shield-svg`);
+      const nameEl = document.getElementById(`finale-student-name`);
+      const rankBadge = document.getElementById(`finale-rank-badge`);
+      const msgEl = document.getElementById(`finale-message`);
+      const shelfEl = document.getElementById(`finale-stars-shelf`);
+      const statStars = document.getElementById(`stat-total-stars`);
+      const statFirst = document.getElementById(`stat-first-try`);
+      const statVillains = document.getElementById(`stat-villains-defeated`);
+      const pledgeList = document.getElementById(`pledge-list`);
+
+      if (shieldEl) shieldEl.innerHTML = getMascotSvg(`shield`, 104);
+      const displayName = state.studentName && state.studentName.trim() ? state.studentName.trim() : `بطل الشتاء`;
+      if (nameEl) nameEl.textContent = displayName;
+
+      if (rankBadge && msgEl) {
+        if (state.firstTryCount >= 7) {
+          rankBadge.textContent = `وسام البطل الخارق للشتاء الآمن 👑`;
+          msgEl.textContent = `مذهل يا ${displayName}! أجبت بذكاء باهر وحميت نفسك وأسرتك، ولم تترك لعصابة أمراض الشتاء أي فرصة للانتشار!`;
+        } else if (state.firstTryCount >= 4) {
+          rankBadge.textContent = `وسام حارس الصحة الذكي 🛡️`;
+          msgEl.textContent = `عمل رائع يا ${displayName}! بوعيك وعاداتك الصحية هزمت فيروكس وزيرون وزيكار، وشتاؤنا الآن مليء بالدفء والعافية!`;
+        } else {
+          rankBadge.textContent = `وسام الصديق المثابر للنظافة 🌟`;
+          msgEl.textContent = `أحسنت المثابرة يا ${displayName}! تعلّمت كل أسرار الوقاية من أمراض الشتاء وحصدت النجوم الذهبية كاملة!`;
+        }
+      }
+
+      if (shelfEl) {
+        let shelfHtml = ``;
+        for (let i = 0; i < 10; i++) {
+          const earned = i < state.stars;
+          shelfHtml += `<span class="shelf-star ${earned ? `is-earned` : ``}">${getStarSvg(30, earned)}</span>`;
+        }
+        shelfEl.innerHTML = shelfHtml;
+      }
+
+      if (statStars) statStars.textContent = `${state.stars} / 10`;
+      if (statFirst) statFirst.textContent = `${state.firstTryCount} / 8`;
+      if (statVillains) statVillains.textContent = `3 / 3`;
+
+      if (pledgeList) {
+        pledgeList.innerHTML = ``;
+        PLEDGES.forEach(function(pl) {
+          const checked = state.pledgeIds.indexOf(pl.id) !== -1;
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `pledge-item ${checked ? `is-checked` : ``}`;
+          btn.setAttribute(`aria-pressed`, checked ? `true` : `false`);
+          btn.innerHTML = `<span class="pledge-check">${checked ? `✓` : ``}</span><span>${pl.text}</span>`;
+          btn.onclick = function() {
+            togglePledge(pl.id);
+          };
+          pledgeList.appendChild(btn);
+        });
+      }
+    }
+
+    /* =========================================================================
+       Hoisted Interactive Event Handlers
+       ========================================================================= */
+    function updateStudentName(val) {
+      state.studentName = val;
+      persistState();
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      if (state.soundEnabled) playPopClick();
+      renderHud();
+      persistState();
+    }
+
+    function playTestCheer() {
+      if (!state.soundEnabled) {
+        state.soundEnabled = true;
+        renderHud();
+      }
+      playStarCheer();
+    }
+
+    function startQuiz() {
+      playPopClick();
+      state.started = true;
+      state.finished = false;
+      showActiveScreen();
+      persistState();
+    }
+
+    function handleChoiceClick(q, choiceIdx, btnEl) {
+      if (state.solvedIds.indexOf(q.id) !== -1) return;
+      const choice = q.choices[choiceIdx];
+      if (!choice) return;
+
+      if (choice.isCorrect) {
+        playStarCheer();
+        state.solvedIds.push(q.id);
+        state.stars = Math.min(10, state.stars + 1);
+        if (state.hadWrongIds.indexOf(q.id) === -1) {
+          state.firstTryCount += 1;
+        }
+        const buttons = document.querySelectorAll(`#choices-container .choice-btn`);
+        buttons.forEach(function(b) { b.disabled = true; });
+        if (btnEl) btnEl.classList.add(`is-correct`);
+
+        showSolvedFeedback(q, true);
+        const nextBtn = document.getElementById(`next-question-btn`);
+        if (nextBtn) {
+          nextBtn.classList.remove(`is-hidden`);
+          nextBtn.textContent = state.currentIndex === QUESTIONS.length - 1 ? `عرض النتيجة والنجوم 🏆` : `السؤال التالي →`;
+        }
+        renderHud();
+        persistState();
+      } else {
+        playGentleRetry();
+        if (state.hadWrongIds.indexOf(q.id) === -1) {
+          state.hadWrongIds.push(q.id);
+        }
+        if (btnEl) {
+          btnEl.classList.add(`is-wrong`);
+          btnEl.disabled = true;
+        }
+        showRetryFeedback(q.hint);
+        persistState();
+      }
+    }
+
+    function selectVillainForMatch(pairId) {
+      playPopClick();
+      selectedVillainId = selectedVillainId === pairId ? null : pairId;
+      const q = QUESTIONS[state.currentIndex];
+      if (q) renderMatchChallenge(q, false);
+    }
+
+    function selectHabitForMatch(q, habitPairId, habitBtnEl) {
+      if (!selectedVillainId) {
+        playGentleRetry();
+        showRetryFeedback(`اختر أولاً اسم الجرثوم من العمود الأول، ثم اختر العادة الصحية التي تهزمه!`);
+        return;
+      }
+
+      if (selectedVillainId === habitPairId) {
+        playStarCheer();
+        if (state.matchedPairIds.indexOf(habitPairId) === -1) {
+          state.matchedPairIds.push(habitPairId);
+          state.stars = Math.min(10, state.stars + 1);
+        }
+        selectedVillainId = null;
+
+        if (state.matchedPairIds.length === q.pairs.length) {
+          if (state.solvedIds.indexOf(q.id) === -1) {
+            state.solvedIds.push(q.id);
+          }
+          if (state.hadWrongIds.indexOf(q.id) === -1) {
+            state.firstTryCount += 1;
+          }
+          renderMatchChallenge(q, true);
+          showSolvedFeedback(q, true);
+          const nextBtn = document.getElementById(`next-question-btn`);
+          if (nextBtn) {
+            nextBtn.classList.remove(`is-hidden`);
+            nextBtn.textContent = state.currentIndex === QUESTIONS.length - 1 ? `عرض النتيجة والنجوم 🏆` : `السؤال التالي →`;
+          }
+        } else {
+          renderMatchChallenge(q, false);
+          showRetryFeedback(`أحسنت! +1 نجمة ذهبية ⭐ تبقّى ${q.pairs.length - state.matchedPairIds.length} لتكمل التحدي!`);
+        }
+        renderHud();
+        persistState();
+      } else {
+        playGentleRetry();
+        if (state.hadWrongIds.indexOf(q.id) === -1) {
+          state.hadWrongIds.push(q.id);
+        }
+        if (habitBtnEl) {
+          habitBtnEl.classList.add(`is-shake`);
+          setTimeout(function() {
+            habitBtnEl.classList.remove(`is-shake`);
+          }, 350);
+        }
+        showRetryFeedback(q.hint);
+        persistState();
+      }
+    }
+
+    function goPrevQuestion() {
+      if (state.currentIndex <= 0) return;
+      playPopClick();
+      selectedVillainId = null;
+      state.currentIndex -= 1;
+      showActiveScreen();
+      persistState();
+    }
+
+    function goNextQuestion() {
+      playPopClick();
+      selectedVillainId = null;
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex += 1;
+        showActiveScreen();
+      } else {
+        state.finished = true;
+        showActiveScreen();
+        playVictoryFanfare();
+      }
+      persistState();
+    }
+
+    function togglePledge(pledgeId) {
+      playPopClick();
+      const idx = state.pledgeIds.indexOf(pledgeId);
+      if (idx === -1) state.pledgeIds.push(pledgeId);
+      else state.pledgeIds.splice(idx, 1);
+      renderFinale();
+      persistState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `اضغط للتأكيد ↺`;
+        clearTimeout(resetArmedTimeout);
+        resetArmedTimeout = setTimeout(function() {
+          btn.dataset.armed = `false`;
+          btn.textContent = `إعادة اللعب ↺`;
+        }, 3000);
+        return;
+      }
+      clearTimeout(resetArmedTimeout);
+      btn.dataset.armed = `false`;
+      btn.textContent = `إعادة اللعب ↺`;
+      restartImmediately();
+    }
+
+    function restartImmediately() {
+      playPopClick();
+      const preservedName = state.studentName;
+      const preservedSound = state.soundEnabled;
+      state = createInitialState();
+      state.studentName = preservedName;
+      state.soundEnabled = preservedSound;
+      selectedVillainId = null;
+      shuffledHabitsOrder = [];
+      showActiveScreen();
+      persistState();
+    }
+
+    function showShareStatus(msg) {
+      const el = document.getElementById(`share-feedback`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove(`is-hidden`);
+      setTimeout(function() {
+        el.classList.add(`is-hidden`);
+      }, 4000);
+    }
+
+    function shareResult() {
+      playPopClick();
+      const displayName = state.studentName && state.studentName.trim() ? state.studentName.trim() : `بطل الشتاء`;
+      const summary = `🌟 أنجز ${displayName} مغامرة «شتائنا بلا أمراض» بنجاح!\n⭐ النجوم الذهبية: ${state.stars} من 10\n🛡️ هزم عصابة أمراض الشتاء (فيروكس، زيرون، زيكار) بالعادات الصحية السليمة!`;
+
+      if (navigator.share) {
+        navigator.share({ title: `نتيجتي في مغامرة شتائنا بلا أمراض`, text: summary }).catch(function() {
+          copyTextFallback(summary, `تم تجهيز رسالة نتيجتك للمشاركة ✓`);
+        });
+        return;
+      }
+      copyTextFallback(summary, `تم نسخ نتيجتك! شاركها مع معلمك أو أسرتك ✓`);
+    }
+
+    function shareQuizLink() {
+      playPopClick();
+      const invite = `❄️ شاركنا في اختبار «مغامرة شتائنا بلا أمراض» التفاعلي للأطفال! اجمع 10 نجوم ذهبية واهزم فيروكس وزيرون وزيكار بالعادات الصحية.`;
+      copyTextFallback(invite, `تم نسخ رسالة الدعوة بنجاح ✓`);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function() {
+          showShareStatus(successMsg);
+        }).catch(function() {
+          showShareStatus(text);
+        });
+      } else {
+        showShareStatus(text);
+      }
+    }
+
+    function downloadCertificate() {
+      playPopClick();
+      const displayName = state.studentName && state.studentName.trim() ? state.studentName.trim() : `بطل الشتاء`;
+      const certText = [
+        `========================================`,
+        `       شهادة بطل «شتائنا بلا أمراض»`,
+        `========================================`,
+        ``,
+        `اسم البطل: ${displayName}`,
+        `النجوم الذهبية المكتسبة: ${state.stars} / 10 نجوم`,
+        `إجابات من المرة الأولى: ${state.firstTryCount} / 8`,
+        `أشرار العصابة المهزومون: فيروكس ✓ | زيرون ✓ | زيكار ✓`,
+        ``,
+        `العادات الصحية التي نلتزم بها:`,
+        `- تغطية الفم عند السعال والعطاس`,
+        `- التهوية السليمة وفتح النوافذ`,
+        `- غسل اليدين بالماء والصابون`,
+        `- غسل الخضروات والفواكه جيداً`,
+        `- الحفاظ على نظافة الألعاب والأسطح`,
+        ``,
+        `بوعينا وعاداتنا الصحية نحمي أنفسنا وأسرنا،`,
+        `وننعم بشتاء آمن مليء بالدفء والعافية.`,
+        `========================================`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: certText,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `شهادة-شتائنا-بلا-أمراض.txt`
+        });
+        showShareStatus(`تم حفظ شهادة البطل بنجاح 📄`);
+      } else {
+        copyTextFallback(certText, `تم نسخ نص الشهادة للحفظ والمشاركة ✓`);
+      }
+    }
+
+    /* =========================================================================
+       Initialization
+       ========================================================================= */
+    async function initApp() {
+      const introFirox = document.getElementById(`intro-svg-firox`);
+      const introZeron = document.getElementById(`intro-svg-zeron`);
+      const introZikar = document.getElementById(`intro-svg-zikar`);
+      if (introFirox) introFirox.innerHTML = getMascotSvg(`firox`, 72);
+      if (introZeron) introZeron.innerHTML = getMascotSvg(`zeron`, 72);
+      if (introZikar) introZikar.innerHTML = getMascotSvg(`zikar`, 72);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            state = Object.assign(createInitialState(), saved);
+          }
+        } catch (err) {
+          /* Start fresh if state unavailable */
+        }
+      }
+
+      const nameInput = document.getElementById(`student-name-input`);
+      if (nameInput && state.studentName) {
+        nameInput.value = state.studentName;
+      }
+
+      showActiveScreen();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
